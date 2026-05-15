@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "charity_placements",
+  "info": {
+    "singularName": "charity-placement",
+    "pluralName": "charity-placements",
+    "displayName": "Charity Placement",
+    "description": ""
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "organizationName": { "type": "string", "required": true },
+    "artwork": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::artwork.artwork"
+    },
+    "story": { "type": "richtext" },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "placementDate": { "type": "date" }
+  }
+}

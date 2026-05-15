@@ -1,0 +1,27 @@
+{
+  "kind": "singleType",
+  "collectionName": "mission_page",
+  "info": {
+    "singularName": "mission-page",
+    "pluralName": "mission-pages",
+    "displayName": "Mission Page",
+    "description": ""
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "title": { "type": "string" },
+    "body": { "type": "richtext" },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}
