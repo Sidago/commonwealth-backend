@@ -11,5 +11,6 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: 6201
+      DATABASE_HOST: ${DOCKER_DATABASE_HOST:-75.119.135.164}
     env_file:
       - .env
