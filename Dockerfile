@@ -25,10 +25,8 @@ COPY --from=builder /app/pnpm-lock.yaml    ./pnpm-lock.yaml
 COPY --from=builder /app/pnpm-workspace.yaml ./pnpm-workspace.yaml
 RUN pnpm install --prod --frozen-lockfile
 
-# Copy compiled server output
+# Copy compiled server output (includes admin panel at dist/build/ in Strapi v5)
 COPY --from=builder /app/dist     ./dist
-# Copy admin panel build (strapi build outputs here)
-COPY --from=builder /app/build    ./build
 # Static public files and favicon
 COPY --from=builder /app/public   ./public
 COPY --from=builder /app/favicon.png ./favicon.png
