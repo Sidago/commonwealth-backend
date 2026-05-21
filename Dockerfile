@@ -27,9 +27,9 @@ RUN pnpm install --prod --frozen-lockfile
 
 # Copy compiled server output (includes admin panel at dist/build/ in Strapi v5)
 COPY --from=builder /app/dist     ./dist
-# Strapi v5 scans config/ to discover which configs exist, then loads
-# the compiled equivalents from dist/config/. Both dirs must be present.
-COPY --from=builder /app/config   ./config
+# Strapi v5 scans config/ for .js files to discover what configs to load.
+# Populate it with the compiled JS from dist/config/ (not the TS sources).
+COPY --from=builder /app/dist/config ./config
 # Static public files and favicon
 COPY --from=builder /app/public   ./public
 COPY --from=builder /app/favicon.png ./favicon.png
