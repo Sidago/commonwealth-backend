@@ -11,12 +11,23 @@
   "pluginOptions": {},
   "attributes": {
     "title": { "type": "string" },
+    "intro": { "type": "text" },
     "body": { "type": "richtext" },
     "images": {
       "type": "media",
       "multiple": true,
       "required": false,
       "allowedTypes": ["images"]
+    },
+    "teamMembers": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.team-member"
+    },
+    "processSteps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.process-step"
     },
     "seo": {
       "type": "component",

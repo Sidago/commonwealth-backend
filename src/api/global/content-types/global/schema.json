@@ -25,6 +25,7 @@
       "allowedTypes": ["images"]
     },
     "socialLinks": { "type": "json" },
+    "navigationLinks": { "type": "json" },
     "footer": { "type": "richtext" },
     "defaultSeo": {
       "type": "component",
