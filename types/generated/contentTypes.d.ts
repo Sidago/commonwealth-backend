@@ -833,7 +833,7 @@ export interface ApiNewsPostNewsPost extends Struct.CollectionTypeSchema {
   attributes: {
     body: Schema.Attribute.RichText;
     category: Schema.Attribute.Enumeration<
-      ['news', 'press', 'events', 'features']
+      ['news', 'press', 'donations', 'art-culture']
     >;
     cover: Schema.Attribute.Media<'images'>;
     createdAt: Schema.Attribute.DateTime;

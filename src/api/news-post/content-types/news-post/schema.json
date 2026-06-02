@@ -21,7 +21,7 @@
     },
     "category": {
       "type": "enumeration",
-      "enum": ["news", "press", "events", "features"]
+      "enum": ["news", "press", "donations", "art-culture"]
     },
     "seo": {
       "type": "component",
