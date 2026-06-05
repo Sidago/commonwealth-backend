@@ -21,8 +21,16 @@
     "bio": { "type": "richtext" },
     "movement": { "type": "string" },
     "nationality": { "type": "string" },
-    "exhibitions": { "type": "json" },
-    "museumReps": { "type": "json" },
+    "exhibitions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artist.exhibition"
+    },
+    "museumReps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artist.museum-rep"
+    },
     "artworks": {
       "type": "relation",
       "relation": "oneToMany",

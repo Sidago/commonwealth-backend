@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_shared_ticker_items",
+  "info": {
+    "displayName": "Ticker Item",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "text": { "type": "string", "required": true }
+  }
+}

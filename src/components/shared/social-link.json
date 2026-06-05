@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_social_links",
+  "info": {
+    "displayName": "Social Link",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "enum": ["instagram", "twitter", "facebook", "linkedin", "youtube", "tiktok", "other"],
+      "required": true
+    },
+    "url": { "type": "string", "required": true },
+    "label": { "type": "string" }
+  }
+}

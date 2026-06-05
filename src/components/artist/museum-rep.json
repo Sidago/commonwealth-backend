@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_artist_museum_reps",
+  "info": {
+    "displayName": "Museum Representation",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "museum": { "type": "string", "required": true },
+    "city": { "type": "string" },
+    "country": { "type": "string", "maxLength": 3 }
+  }
+}

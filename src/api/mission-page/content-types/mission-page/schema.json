@@ -13,7 +13,11 @@
     "title": { "type": "string" },
     "intro": { "type": "text" },
     "body": { "type": "richtext" },
-    "tickerItems": { "type": "json" },
+    "tickerItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.ticker-item"
+    },
     "images": {
       "type": "media",
       "multiple": true,

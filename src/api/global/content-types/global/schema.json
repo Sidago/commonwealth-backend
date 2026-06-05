@@ -24,8 +24,16 @@
       "required": false,
       "allowedTypes": ["images"]
     },
-    "socialLinks": { "type": "json" },
-    "navigationLinks": { "type": "json" },
+    "socialLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.social-link"
+    },
+    "navigationLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.nav-link"
+    },
     "footer": { "type": "richtext" },
     "defaultSeo": {
       "type": "component",

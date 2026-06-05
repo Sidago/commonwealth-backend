@@ -1,5 +1,46 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface ArtistExhibition extends Struct.ComponentSchema {
+  collectionName: 'components_artist_exhibitions';
+  info: {
+    description: '';
+    displayName: 'Exhibition';
+  };
+  attributes: {
+    location: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    year: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ArtistMuseumRep extends Struct.ComponentSchema {
+  collectionName: 'components_artist_museum_reps';
+  info: {
+    description: '';
+    displayName: 'Museum Representation';
+  };
+  attributes: {
+    city: Schema.Attribute.String;
+    country: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 3;
+      }>;
+    museum: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedNavLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_nav_links';
+  info: {
+    description: '';
+    displayName: 'Nav Link';
+  };
+  attributes: {
+    href: Schema.Attribute.String & Schema.Attribute.Required;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedProcessStep extends Struct.ComponentSchema {
   collectionName: 'components_shared_process_steps';
   info: {
@@ -42,6 +83,30 @@ export interface SharedSeo extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedSocialLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_social_links';
+  info: {
+    description: '';
+    displayName: 'Social Link';
+  };
+  attributes: {
+    label: Schema.Attribute.String;
+    platform: Schema.Attribute.Enumeration<
+      [
+        'instagram',
+        'twitter',
+        'facebook',
+        'linkedin',
+        'youtube',
+        'tiktok',
+        'other',
+      ]
+    > &
+      Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedTeamMember extends Struct.ComponentSchema {
   collectionName: 'components_shared_team_members';
   info: {
@@ -57,12 +122,28 @@ export interface SharedTeamMember extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedTickerItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_ticker_items';
+  info: {
+    description: '';
+    displayName: 'Ticker Item';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'artist.exhibition': ArtistExhibition;
+      'artist.museum-rep': ArtistMuseumRep;
+      'shared.nav-link': SharedNavLink;
       'shared.process-step': SharedProcessStep;
       'shared.seo': SharedSeo;
+      'shared.social-link': SharedSocialLink;
       'shared.team-member': SharedTeamMember;
+      'shared.ticker-item': SharedTickerItem;
     }
   }
 }

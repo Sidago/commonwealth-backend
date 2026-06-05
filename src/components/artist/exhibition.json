@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_artist_exhibitions",
+  "info": {
+    "displayName": "Exhibition",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "year": { "type": "string", "required": true },
+    "title": { "type": "string", "required": true },
+    "location": { "type": "string" }
+  }
+}
