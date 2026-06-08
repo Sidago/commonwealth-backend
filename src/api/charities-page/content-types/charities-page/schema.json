@@ -11,7 +11,7 @@
   "pluginOptions": {},
   "attributes": {
     "title": { "type": "string" },
-    "intro": { "type": "richtext" },
+    "intro": { "type": "text" },
     "images": {
       "type": "media",
       "multiple": true,
@@ -22,6 +22,17 @@
       "type": "component",
       "repeatable": false,
       "component": "shared.seo"
-    }
+    },
+    "commitmentTitle": { "type": "string" },
+    "commitmentSubtitle": { "type": "text" },
+    "orgTypes": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.org-type"
+    },
+    "ctaBadge": { "type": "string" },
+    "ctaTitle": { "type": "string" },
+    "ctaSubtitle": { "type": "text" },
+    "ctaBtnLabel": { "type": "string" }
   }
 }

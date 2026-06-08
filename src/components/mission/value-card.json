@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_mission_value_cards",
+  "info": {
+    "displayName": "Value Card",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "number": { "type": "string", "required": true },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text", "required": true },
+    "dark": { "type": "boolean", "default": false }
+  }
+}

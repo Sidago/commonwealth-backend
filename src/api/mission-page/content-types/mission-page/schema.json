@@ -28,6 +28,30 @@
       "type": "component",
       "repeatable": false,
       "component": "shared.seo"
-    }
+    },
+    "heroBadge": { "type": "string" },
+    "heroHeadlinePart1": { "type": "string" },
+    "heroHeadlinePart2": { "type": "string" },
+    "heroHeadlineAccent": { "type": "string" },
+    "heroSubtitle": { "type": "text" },
+    "heroPrimaryBtnLabel": { "type": "string" },
+    "heroPrimaryBtnHref": { "type": "string" },
+    "heroSecondaryBtnLabel": { "type": "string" },
+    "heroSecondaryBtnHref": { "type": "string" },
+    "heroCardLabel": { "type": "string" },
+    "heroWorksCount": { "type": "string" },
+    "heroPlacementsCount": { "type": "string" },
+    "caseSectionLabel": { "type": "string" },
+    "caseTitle": { "type": "string" },
+    "blockquote": { "type": "text" },
+    "blockquoteAuthor": { "type": "string" },
+    "valueCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "mission.value-card"
+    },
+    "correspondence": { "type": "text" },
+    "correspondenceAuthor": { "type": "string" },
+    "correspondenceYear": { "type": "string" }
   }
 }

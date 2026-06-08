@@ -36,7 +36,7 @@
     },
     "signature": { "type": "boolean", "default": false },
     "series": { "type": "string" },
-    "status": {
+    "collectionStatus": {
       "type": "enumeration",
       "enum": ["available", "donated", "sold"],
       "required": true,

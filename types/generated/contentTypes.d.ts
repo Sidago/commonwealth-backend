@@ -562,6 +562,11 @@ export interface ApiArtworkArtwork extends Struct.CollectionTypeSchema {
   };
   attributes: {
     artist: Schema.Attribute.Relation<'manyToOne', 'api::artist.artist'>;
+    collectionStatus: Schema.Attribute.Enumeration<
+      ['available', 'donated', 'sold']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'available'>;
     condition: Schema.Attribute.Enumeration<
       ['mint', 'excellent', 'good', 'fair', 'poor']
     >;
@@ -589,9 +594,6 @@ export interface ApiArtworkArtwork extends Struct.CollectionTypeSchema {
     signature: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     size: Schema.Attribute.String;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
-    status: Schema.Attribute.Enumeration<['available', 'donated', 'sold']> &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'available'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     type: Schema.Attribute.Enumeration<
       [
@@ -624,17 +626,24 @@ export interface ApiCharitiesPageCharitiesPage extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    commitmentSubtitle: Schema.Attribute.Text;
+    commitmentTitle: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    ctaBadge: Schema.Attribute.String;
+    ctaBtnLabel: Schema.Attribute.String;
+    ctaSubtitle: Schema.Attribute.Text;
+    ctaTitle: Schema.Attribute.String;
     images: Schema.Attribute.Media<'images', true>;
-    intro: Schema.Attribute.RichText;
+    intro: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::charities-page.charities-page'
     > &
       Schema.Attribute.Private;
+    orgTypes: Schema.Attribute.Component<'shared.org-type', true>;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     title: Schema.Attribute.String;
@@ -797,10 +806,29 @@ export interface ApiMissionPageMissionPage extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    blockquote: Schema.Attribute.Text;
+    blockquoteAuthor: Schema.Attribute.String;
     body: Schema.Attribute.RichText;
+    caseSectionLabel: Schema.Attribute.String;
+    caseTitle: Schema.Attribute.String;
+    correspondence: Schema.Attribute.Text;
+    correspondenceAuthor: Schema.Attribute.String;
+    correspondenceYear: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    heroBadge: Schema.Attribute.String;
+    heroCardLabel: Schema.Attribute.String;
+    heroHeadlineAccent: Schema.Attribute.String;
+    heroHeadlinePart1: Schema.Attribute.String;
+    heroHeadlinePart2: Schema.Attribute.String;
+    heroPlacementsCount: Schema.Attribute.String;
+    heroPrimaryBtnHref: Schema.Attribute.String;
+    heroPrimaryBtnLabel: Schema.Attribute.String;
+    heroSecondaryBtnHref: Schema.Attribute.String;
+    heroSecondaryBtnLabel: Schema.Attribute.String;
+    heroSubtitle: Schema.Attribute.Text;
+    heroWorksCount: Schema.Attribute.String;
     images: Schema.Attribute.Media<'images', true>;
     intro: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -813,6 +841,45 @@ export interface ApiMissionPageMissionPage extends Struct.SingleTypeSchema {
     seo: Schema.Attribute.Component<'shared.seo', false>;
     tickerItems: Schema.Attribute.Component<'shared.ticker-item', true>;
     title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    valueCards: Schema.Attribute.Component<'mission.value-card', true>;
+  };
+}
+
+export interface ApiNewsPageNewsPage extends Struct.SingleTypeSchema {
+  collectionName: 'news_page';
+  info: {
+    description: 'Editorial copy for the news index page';
+    displayName: 'News Page';
+    pluralName: 'news-pages';
+    singularName: 'news-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    featuredLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Featured Editorial'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::news-page.news-page'
+    > &
+      Schema.Attribute.Private;
+    newsletterBadge: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Communications'>;
+    newsletterBtnLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Join Dispatch'>;
+    newsletterSubtitle: Schema.Attribute.Text;
+    newsletterTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Subscribe to the Commonwealth Journal'>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -849,6 +916,39 @@ export interface ApiNewsPostNewsPost extends Struct.CollectionTypeSchema {
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiNewsletterSubscriberNewsletterSubscriber
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'newsletter_subscribers';
+  info: {
+    description: 'Email addresses subscribed via the news page newsletter card';
+    displayName: 'Newsletter Subscriber';
+    pluralName: 'newsletter-subscribers';
+    singularName: 'newsletter-subscriber';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::newsletter-subscriber.newsletter-subscriber'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    subscribedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1407,7 +1507,9 @@ declare module '@strapi/strapi' {
       'api::home-page.home-page': ApiHomePageHomePage;
       'api::inquiry.inquiry': ApiInquiryInquiry;
       'api::mission-page.mission-page': ApiMissionPageMissionPage;
+      'api::news-page.news-page': ApiNewsPageNewsPage;
       'api::news-post.news-post': ApiNewsPostNewsPost;
+      'api::newsletter-subscriber.newsletter-subscriber': ApiNewsletterSubscriberNewsletterSubscriber;
       'api::partner.partner': ApiPartnerPartner;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

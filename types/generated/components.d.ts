@@ -29,6 +29,20 @@ export interface ArtistMuseumRep extends Struct.ComponentSchema {
   };
 }
 
+export interface MissionValueCard extends Struct.ComponentSchema {
+  collectionName: 'components_mission_value_cards';
+  info: {
+    description: '';
+    displayName: 'Value Card';
+  };
+  attributes: {
+    dark: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    number: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedNavLink extends Struct.ComponentSchema {
   collectionName: 'components_shared_nav_links';
   info: {
@@ -37,6 +51,18 @@ export interface SharedNavLink extends Struct.ComponentSchema {
   };
   attributes: {
     href: Schema.Attribute.String & Schema.Attribute.Required;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedOrgType extends Struct.ComponentSchema {
+  collectionName: 'components_shared_org_types';
+  info: {
+    description: '';
+    displayName: 'Org Type';
+  };
+  attributes: {
+    iconKey: Schema.Attribute.String;
     label: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -138,7 +164,9 @@ declare module '@strapi/strapi' {
     export interface ComponentSchemas {
       'artist.exhibition': ArtistExhibition;
       'artist.museum-rep': ArtistMuseumRep;
+      'mission.value-card': MissionValueCard;
       'shared.nav-link': SharedNavLink;
+      'shared.org-type': SharedOrgType;
       'shared.process-step': SharedProcessStep;
       'shared.seo': SharedSeo;
       'shared.social-link': SharedSocialLink;

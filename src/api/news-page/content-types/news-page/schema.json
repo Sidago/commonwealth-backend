@@ -1,0 +1,38 @@
+{
+  "kind": "singleType",
+  "collectionName": "news_page",
+  "info": {
+    "singularName": "news-page",
+    "pluralName": "news-pages",
+    "displayName": "News Page",
+    "description": "Editorial copy for the news index page"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "featuredLabel": {
+      "type": "string",
+      "default": "Featured Editorial"
+    },
+    "newsletterBadge": {
+      "type": "string",
+      "default": "Communications"
+    },
+    "newsletterTitle": {
+      "type": "string",
+      "default": "Subscribe to the Commonwealth Journal"
+    },
+    "newsletterSubtitle": {
+      "type": "text"
+    },
+    "newsletterBtnLabel": {
+      "type": "string",
+      "default": "Join Dispatch"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}
