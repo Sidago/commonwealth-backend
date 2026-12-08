@@ -126,3 +126,9 @@ build
 .strapi-updater.json
 .strapi-cloud.json
 config.bat
+
+############################
+# Environment / secrets
+############################
+
+!.env.example
