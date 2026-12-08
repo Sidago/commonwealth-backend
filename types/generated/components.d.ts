@@ -160,7 +160,7 @@ export interface SharedTickerItem extends Struct.ComponentSchema {
 }
 
 declare module '@strapi/strapi' {
-  export module Public {
+  export namespace Public {
     export interface ComponentSchemas {
       'artist.exhibition': ArtistExhibition;
       'artist.museum-rep': ArtistMuseumRep;

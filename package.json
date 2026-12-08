@@ -15,19 +15,19 @@
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.45.1",
-    "@strapi/plugin-users-permissions": "5.45.1",
-    "@strapi/strapi": "5.45.1",
-    "nodemailer": "^8.0.7",
-    "pg": "8.20.0",
+    "@strapi/plugin-cloud": "5.65.0",
+    "@strapi/plugin-users-permissions": "5.65.0",
+    "@strapi/strapi": "5.65.0",
+    "nodemailer": "^10.6.4",
+    "pg": "8.23.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "react-router-dom": "^6.0.0",
-    "styled-components": "^6.0.0"
+    "react-router-dom": "^6.30.6",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@types/node": "^24",
-    "@types/nodemailer": "^8.0.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "typescript": "^5"
