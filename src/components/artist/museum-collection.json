@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_artist_museum_collections",
+  "info": { "displayName": "Museum Collection", "description": "A museum that holds work by this artist. List only verified entries." },
+  "options": {},
+  "attributes": {
+    "institution": { "type": "string", "required": true },
+    "city": { "type": "string" }
+  }
+}

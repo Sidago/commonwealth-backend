@@ -1,5 +1,18 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface ArtistEducation extends Struct.ComponentSchema {
+  collectionName: 'components_artist_educations';
+  info: {
+    description: 'A degree or programme the artist studied.';
+    displayName: 'Education';
+  };
+  attributes: {
+    degree: Schema.Attribute.String;
+    institution: Schema.Attribute.String & Schema.Attribute.Required;
+    year: Schema.Attribute.String;
+  };
+}
+
 export interface ArtistExhibition extends Struct.ComponentSchema {
   collectionName: 'components_artist_exhibitions';
   info: {
@@ -10,6 +23,30 @@ export interface ArtistExhibition extends Struct.ComponentSchema {
     location: Schema.Attribute.String;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     year: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ArtistExternalLink extends Struct.ComponentSchema {
+  collectionName: 'components_artist_external_links';
+  info: {
+    description: 'Official site, gallery page or reference page. Used for schema sameAs.';
+    displayName: 'External Link';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ArtistMuseumCollection extends Struct.ComponentSchema {
+  collectionName: 'components_artist_museum_collections';
+  info: {
+    description: 'A museum that holds work by this artist. List only verified entries.';
+    displayName: 'Museum Collection';
+  };
+  attributes: {
+    city: Schema.Attribute.String;
+    institution: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -26,6 +63,99 @@ export interface ArtistMuseumRep extends Struct.ComponentSchema {
         maxLength: 3;
       }>;
     museum: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ArtistPublication extends Struct.ComponentSchema {
+  collectionName: 'components_artist_publications';
+  info: {
+    description: 'A book, essay or criticism about the artist.';
+    displayName: 'Publication';
+  };
+  attributes: {
+    publisher: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    type: Schema.Attribute.Enumeration<['Book', 'Essay', 'Criticism']>;
+    year: Schema.Attribute.String;
+  };
+}
+
+export interface ArtistRepresentation extends Struct.ComponentSchema {
+  collectionName: 'components_artist_representations';
+  info: {
+    description: 'A gallery that represents the artist.';
+    displayName: 'Representation';
+  };
+  attributes: {
+    city: Schema.Attribute.String;
+    gallery: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface ArtistSelectedExhibition extends Struct.ComponentSchema {
+  collectionName: 'components_artist_selected_exhibitions';
+  info: {
+    description: 'A solo or group exhibition. List only verified entries.';
+    displayName: 'Selected Exhibition';
+  };
+  attributes: {
+    city: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    type: Schema.Attribute.Enumeration<['Solo', 'Group']>;
+    venue: Schema.Attribute.String;
+    year: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ArtworkAdditionalImage extends Struct.ComponentSchema {
+  collectionName: 'components_artwork_additional_images';
+  info: {
+    description: 'Extra views of an artwork, such as the reverse, a detail or an installation shot.';
+    displayName: 'Additional Image';
+  };
+  attributes: {
+    caption: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    viewLabel: Schema.Attribute.Enumeration<
+      ['Reverse', 'Detail', 'Installation', 'Frame']
+    > &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface ArtworkExhibitionEntry extends Struct.ComponentSchema {
+  collectionName: 'components_artwork_exhibition_entries';
+  info: {
+    description: 'An exhibition this artwork was shown in.';
+    displayName: 'Exhibition Entry';
+  };
+  attributes: {
+    location: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    year: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ArtworkLiteratureEntry extends Struct.ComponentSchema {
+  collectionName: 'components_artwork_literature_entries';
+  info: {
+    description: 'A publication that features this artwork.';
+    displayName: 'Literature Entry';
+  };
+  attributes: {
+    citation: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface ArtworkProvenanceEntry extends Struct.ComponentSchema {
+  collectionName: 'components_artwork_provenance_entries';
+  info: {
+    description: 'One owner or sale line in the provenance list.';
+    displayName: 'Provenance Entry';
+  };
+  attributes: {
+    line: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -162,8 +292,18 @@ export interface SharedTickerItem extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'artist.education': ArtistEducation;
       'artist.exhibition': ArtistExhibition;
+      'artist.external-link': ArtistExternalLink;
+      'artist.museum-collection': ArtistMuseumCollection;
       'artist.museum-rep': ArtistMuseumRep;
+      'artist.publication': ArtistPublication;
+      'artist.representation': ArtistRepresentation;
+      'artist.selected-exhibition': ArtistSelectedExhibition;
+      'artwork.additional-image': ArtworkAdditionalImage;
+      'artwork.exhibition-entry': ArtworkExhibitionEntry;
+      'artwork.literature-entry': ArtworkLiteratureEntry;
+      'artwork.provenance-entry': ArtworkProvenanceEntry;
       'mission.value-card': MissionValueCard;
       'shared.nav-link': SharedNavLink;
       'shared.org-type': SharedOrgType;

@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_artwork_additional_images",
+  "info": { "displayName": "Additional Image", "description": "Extra views of an artwork, such as the reverse, a detail or an installation shot." },
+  "options": {},
+  "attributes": {
+    "image": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"], "description": "The image file. Alt text is required in the media library." },
+    "viewLabel": { "type": "enumeration", "enum": ["Reverse", "Detail", "Installation", "Frame"], "required": true, "description": "Which view this image shows." },
+    "caption": { "type": "string", "description": "Optional short caption shown under the image." }
+  }
+}

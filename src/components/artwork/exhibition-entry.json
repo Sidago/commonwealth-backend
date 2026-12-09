@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_artwork_exhibition_entries",
+  "info": { "displayName": "Exhibition Entry", "description": "An exhibition this artwork was shown in." },
+  "options": {},
+  "attributes": {
+    "year": { "type": "string", "required": true, "description": "Year or years, e.g. '2014' or '2012–2013'." },
+    "title": { "type": "string", "required": true, "description": "Exhibition title." },
+    "location": { "type": "string", "description": "Venue and city." }
+  }
+}
