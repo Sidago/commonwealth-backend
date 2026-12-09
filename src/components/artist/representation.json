@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_artist_representations",
+  "info": { "displayName": "Representation", "description": "A gallery that represents the artist." },
+  "options": {},
+  "attributes": {
+    "gallery": { "type": "string", "required": true },
+    "city": { "type": "string" },
+    "url": { "type": "string", "description": "The gallery's page for this artist." }
+  }
+}

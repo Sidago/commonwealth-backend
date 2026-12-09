@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_artwork_provenance_entries",
+  "info": { "displayName": "Provenance Entry", "description": "One owner or sale line in the provenance list." },
+  "options": {},
+  "attributes": {
+    "line": { "type": "string", "required": true, "description": "One owner or sale entry, e.g. 'Private collection, Chicago, 2014–2026'. No prices." }
+  }
+}
