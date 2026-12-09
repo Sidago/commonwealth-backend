@@ -10,7 +10,7 @@
   "options": { "draftAndPublish": true },
   "pluginOptions": {},
   "attributes": {
-    "title": { "type": "string", "required": true },
+    "title": { "type": "string", "required": true, "description": "Exact title, including parentheses, e.g. Untitled (Poppy Red)." },
     "slug": { "type": "uid", "targetField": "title", "required": true },
     "artist": {
       "type": "relation",
@@ -18,39 +18,93 @@
       "target": "api::artist.artist",
       "inversedBy": "artworks"
     },
-    "medium": { "type": "string" },
+    "medium": { "type": "string", "required": true, "description": "Display medium exactly as catalogued, e.g. Oil on linen or Color lithograph." },
+    "mediumCategory": {
+      "type": "enumeration",
+      "enum": ["Painting", "Work on Paper", "Print", "Photography", "Mixed Media", "Sculpture"],
+      "required": true,
+      "description": "Category used for the collection filter and structured data."
+    },
+    "paint": { "type": "string", "description": "Paint or ink used, e.g. Oil. Structured data artMedium." },
+    "support": { "type": "string", "description": "Surface, e.g. Linen. Structured data artworkSurface." },
     "type": {
       "type": "enumeration",
       "enum": ["painting", "sculpture", "photography", "print", "drawing", "mixed-media", "digital", "other"]
     },
-    "year": { "type": "integer" },
-    "size": { "type": "string" },
-    "framedSize": { "type": "string" },
+    "year": { "type": "integer", "description": "Year of creation." },
+    "size": { "type": "string", "description": "Display size, e.g. 51.1 × 66.4 cm (20 × 26 in.)." },
+    "heightCm": { "type": "decimal", "required": true, "description": "Height in centimetres." },
+    "widthCm": { "type": "decimal", "required": true, "description": "Width in centimetres." },
+    "depthCm": { "type": "decimal", "description": "Depth in centimetres. For sculpture or deep works." },
+    "isFramed": { "type": "boolean", "required": true, "default": true, "description": "False shows the bare image without the black frame." },
+    "framedSize": { "type": "string", "description": "Display framed size. Shows Unframed when the work is not framed." },
+    "framedHeightCm": { "type": "decimal", "description": "Framed height in centimetres. Only when the work is framed." },
+    "framedWidthCm": { "type": "decimal", "description": "Framed width in centimetres. Only when the work is framed." },
     "rarity": {
       "type": "enumeration",
-      "enum": ["unique", "limited-edition", "open-edition"]
+      "enum": ["unique", "limited-edition", "open-edition"],
+      "description": "Unique or Limited Edition."
     },
+    "editionInfo": { "type": "string", "description": "Edition text, e.g. Edition of 50 or 12/50. Shown for limited editions." },
     "condition": {
       "type": "enumeration",
-      "enum": ["mint", "excellent", "good", "fair", "poor"]
+      "enum": ["mint", "excellent", "very-good", "good", "fair", "poor"]
     },
-    "signature": { "type": "boolean", "default": false },
+    "signature": { "type": "boolean", "default": false, "description": "Whether the work is signed." },
+    "signatureInscription": { "type": "text", "description": "Full inscription, e.g. Signed and dated 'SEBASTIAN BLACK 2013' on the reverse." },
     "series": { "type": "string" },
     "collectionStatus": {
       "type": "enumeration",
-      "enum": ["available", "donated", "sold"],
+      "enum": ["available", "donated", "sold", "private-collection"],
       "required": true,
-      "default": "available"
+      "default": "available",
+      "description": "Status shown on the artwork page and used to choose the buttons."
     },
+    "donationRecipient": { "type": "string", "description": "Organization that received the donation. Shown only when status is Donated." },
+    "donationYear": { "type": "string", "description": "Year of the donation." },
     "placementOrg": { "type": "string" },
-    "provenance": { "type": "text" },
-    "description": { "type": "richtext" },
+    "provenance": { "type": "text", "description": "Older free-text provenance. Prefer the provenance summary and entries below." },
+    "provenanceSummary": { "type": "richtext", "description": "Plain-language history in one to three sentences. Never include prices." },
+    "provenanceEntries": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artwork.provenance-entry",
+      "description": "Formal list, one line per owner or sale."
+    },
+    "description": { "type": "richtext", "description": "About this piece: two to three paragraphs. The first sentence names the title and artist." },
+    "primaryImage": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"],
+      "description": "Front view. Alt text is required."
+    },
+    "additionalImages": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artwork.additional-image",
+      "description": "Reverse, detail, installation or frame views. Upload the reverse whenever it shows a signature, label or stamp."
+    },
     "images": {
       "type": "media",
       "multiple": true,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": ["images"],
+      "description": "Legacy gallery. Use primary image and additional images for new works."
     },
+    "exhibitions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artwork.exhibition-entry",
+      "description": "Exhibition history, one entry per exhibition."
+    },
+    "literature": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artwork.literature-entry",
+      "description": "Publications, one entry per publication."
+    },
+    "featured": { "type": "boolean", "default": false, "description": "Show in the homepage featured selection." },
     "seo": {
       "type": "component",
       "repeatable": false,

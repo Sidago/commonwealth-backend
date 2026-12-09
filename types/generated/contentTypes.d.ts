@@ -528,11 +528,18 @@ export interface ApiArtistArtist extends Struct.CollectionTypeSchema {
   };
   attributes: {
     artworks: Schema.Attribute.Relation<'oneToMany', 'api::artwork.artwork'>;
+    basedIn: Schema.Attribute.String;
     bio: Schema.Attribute.RichText;
+    birthPlace: Schema.Attribute.String;
+    birthYear: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    deathYear: Schema.Attribute.String;
+    education: Schema.Attribute.Component<'artist.education', true>;
     exhibitions: Schema.Attribute.Component<'artist.exhibition', true>;
+    externalLinks: Schema.Attribute.Component<'artist.external-link', true>;
+    heroArtwork: Schema.Attribute.Relation<'oneToOne', 'api::artwork.artwork'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -540,11 +547,27 @@ export interface ApiArtistArtist extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     movement: Schema.Attribute.String;
+    museumCollections: Schema.Attribute.Component<
+      'artist.museum-collection',
+      true
+    >;
     museumReps: Schema.Attribute.Component<'artist.museum-rep', true>;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     nationality: Schema.Attribute.String;
     portrait: Schema.Attribute.Media<'images'>;
+    publications: Schema.Attribute.Component<'artist.publication', true>;
     publishedAt: Schema.Attribute.DateTime;
+    representation: Schema.Attribute.Component<'artist.representation', true>;
+    selectedExhibitions: Schema.Attribute.Component<
+      'artist.selected-exhibition',
+      true
+    >;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    shortBio: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
     slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -564,30 +587,65 @@ export interface ApiArtworkArtwork extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    additionalImages: Schema.Attribute.Component<
+      'artwork.additional-image',
+      true
+    >;
     artist: Schema.Attribute.Relation<'manyToOne', 'api::artist.artist'>;
     collectionStatus: Schema.Attribute.Enumeration<
-      ['available', 'donated', 'sold']
+      ['available', 'donated', 'sold', 'private-collection']
     > &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'available'>;
     condition: Schema.Attribute.Enumeration<
-      ['mint', 'excellent', 'good', 'fair', 'poor']
+      ['mint', 'excellent', 'very-good', 'good', 'fair', 'poor']
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    depthCm: Schema.Attribute.Decimal;
     description: Schema.Attribute.RichText;
+    donationRecipient: Schema.Attribute.String;
+    donationYear: Schema.Attribute.String;
+    editionInfo: Schema.Attribute.String;
+    exhibitions: Schema.Attribute.Component<'artwork.exhibition-entry', true>;
+    featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    framedHeightCm: Schema.Attribute.Decimal;
     framedSize: Schema.Attribute.String;
+    framedWidthCm: Schema.Attribute.Decimal;
+    heightCm: Schema.Attribute.Decimal & Schema.Attribute.Required;
     images: Schema.Attribute.Media<'images', true>;
+    isFramed: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    literature: Schema.Attribute.Component<'artwork.literature-entry', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::artwork.artwork'
     > &
       Schema.Attribute.Private;
-    medium: Schema.Attribute.String;
+    medium: Schema.Attribute.String & Schema.Attribute.Required;
+    mediumCategory: Schema.Attribute.Enumeration<
+      [
+        'Painting',
+        'Work on Paper',
+        'Print',
+        'Photography',
+        'Mixed Media',
+        'Sculpture',
+      ]
+    > &
+      Schema.Attribute.Required;
+    paint: Schema.Attribute.String;
     placementOrg: Schema.Attribute.String;
+    primaryImage: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
     provenance: Schema.Attribute.Text;
+    provenanceEntries: Schema.Attribute.Component<
+      'artwork.provenance-entry',
+      true
+    >;
+    provenanceSummary: Schema.Attribute.RichText;
     publishedAt: Schema.Attribute.DateTime;
     rarity: Schema.Attribute.Enumeration<
       ['unique', 'limited-edition', 'open-edition']
@@ -595,8 +653,10 @@ export interface ApiArtworkArtwork extends Struct.CollectionTypeSchema {
     seo: Schema.Attribute.Component<'shared.seo', false>;
     series: Schema.Attribute.String;
     signature: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    signatureInscription: Schema.Attribute.Text;
     size: Schema.Attribute.String;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    support: Schema.Attribute.String;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     type: Schema.Attribute.Enumeration<
       [
@@ -613,6 +673,7 @@ export interface ApiArtworkArtwork extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    widthCm: Schema.Attribute.Decimal & Schema.Attribute.Required;
     year: Schema.Attribute.Integer;
   };
 }
