@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_artwork_literature_entries",
+  "info": { "displayName": "Literature Entry", "description": "A publication that features this artwork." },
+  "options": {},
+  "attributes": {
+    "citation": { "type": "text", "required": true, "description": "Full citation, one entry per publication." }
+  }
+}

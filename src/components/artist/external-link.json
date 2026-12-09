@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_artist_external_links",
+  "info": { "displayName": "External Link", "description": "Official site, gallery page or reference page. Used for schema sameAs." },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "url": { "type": "string", "required": true }
+  }
+}
