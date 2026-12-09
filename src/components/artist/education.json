@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_artist_educations",
+  "info": { "displayName": "Education", "description": "A degree or programme the artist studied." },
+  "options": {},
+  "attributes": {
+    "institution": { "type": "string", "required": true, "description": "School or university." },
+    "degree": { "type": "string", "description": "Degree or programme, e.g. MFA Painting." },
+    "year": { "type": "string", "description": "Year or years attended." }
+  }
+}

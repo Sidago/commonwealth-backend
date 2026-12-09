@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_artist_selected_exhibitions",
+  "info": { "displayName": "Selected Exhibition", "description": "A solo or group exhibition. List only verified entries." },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "venue": { "type": "string" },
+    "city": { "type": "string" },
+    "year": { "type": "string", "required": true },
+    "type": { "type": "enumeration", "enum": ["Solo", "Group"], "description": "Solo or group show." }
+  }
+}

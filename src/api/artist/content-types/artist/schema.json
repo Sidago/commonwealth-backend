@@ -10,32 +10,92 @@
   "options": { "draftAndPublish": true },
   "pluginOptions": {},
   "attributes": {
-    "name": { "type": "string", "required": true },
-    "slug": { "type": "uid", "targetField": "name", "required": true },
+    "name": { "type": "string", "required": true, "description": "Full name as the artist uses it." },
+    "slug": { "type": "uid", "targetField": "name", "required": true, "description": "Generated from the name, e.g. sebastian-black." },
+    "birthYear": { "type": "string", "description": "Year of birth, e.g. 1985." },
+    "deathYear": { "type": "string", "description": "For historical artists only." },
+    "birthPlace": { "type": "string", "description": "e.g. New York." },
+    "nationality": { "type": "string", "description": "e.g. American." },
+    "basedIn": { "type": "string", "description": "e.g. Los Angeles, California." },
+    "movement": { "type": "string", "description": "Short label shown in the header, e.g. Contemporary Painting." },
     "portrait": {
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": ["images"],
+      "description": "Only if the photo is rights-cleared. Alt text is required."
     },
-    "bio": { "type": "richtext" },
-    "movement": { "type": "string" },
-    "nationality": { "type": "string" },
+    "heroArtwork": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::artwork.artwork",
+      "description": "Shown in place of the portrait when no portrait exists."
+    },
+    "shortBio": {
+      "type": "text",
+      "required": true,
+      "maxLength": 300,
+      "description": "2 to 3 sentences, 300 characters at most. Start with the full name, birth year and what the artist is known for. Used for the meta description, the About the Artist section and the schema description."
+    },
+    "bio": {
+      "type": "richtext",
+      "description": "Full biography in the third person. Name the artist in the first sentence. Only sourced facts. H3 subheadings are allowed."
+    },
+    "education": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artist.education"
+    },
+    "museumCollections": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artist.museum-collection",
+      "description": "Verified museum holdings only."
+    },
+    "selectedExhibitions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artist.selected-exhibition",
+      "description": "Verified solo and group exhibitions. Shown newest first."
+    },
+    "representation": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artist.representation"
+    },
+    "publications": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artist.publication"
+    },
+    "externalLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "artist.external-link",
+      "description": "Prefer the official site and the gallery's artist page. Used for schema sameAs."
+    },
     "exhibitions": {
       "type": "component",
       "repeatable": true,
-      "component": "artist.exhibition"
+      "component": "artist.exhibition",
+      "description": "Legacy list. Used only when there are no selected exhibitions."
     },
     "museumReps": {
       "type": "component",
       "repeatable": true,
-      "component": "artist.museum-rep"
+      "component": "artist.museum-rep",
+      "description": "Legacy list. Shown alongside museum collections."
     },
     "artworks": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::artwork.artwork",
       "mappedBy": "artist"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
     }
   }
 }

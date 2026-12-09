@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_artist_publications",
+  "info": { "displayName": "Publication", "description": "A book, essay or criticism about the artist." },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "publisher": { "type": "string" },
+    "year": { "type": "string" },
+    "type": { "type": "enumeration", "enum": ["Book", "Essay", "Criticism"] }
+  }
+}
