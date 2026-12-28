@@ -1,0 +1,93 @@
+name: Backend CI/CD (prod)
+
+on:
+  push:
+    branches: [prod]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-backend-prod
+  cancel-in-progress: false
+
+env:
+  SERVER_HOST: ${{ secrets.DEPLOY_HOST }}
+  SERVER_USER: ${{ secrets.DEPLOY_USER }}
+  HEALTH_URL: http://75.119.135.164:6201/_health
+
+jobs:
+  ci:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Strapi build
+        run: pnpm build
+
+  deploy:
+    name: Deploy to server
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Back up live database before deploy
+        run: |
+          ssh "$SERVER_USER@$SERVER_HOST" bash -s <<'REMOTE'
+          set -eu
+          mkdir -p /root/backup
+          OUT=/root/backup/commonwealth-live-predeploy-$(date +%Y%m%d-%H%M%S)-gha.dump
+          docker exec postgres sh -c 'pg_dump -Fc -U "$POSTGRES_USER" commonwealth' > "$OUT"
+          SIZE=$(stat -c%s "$OUT")
+          if [ "$SIZE" -lt 100000 ]; then echo "backup too small ($SIZE bytes), aborting"; rm -f "$OUT"; exit 1; fi
+          echo "backup written: $OUT ($SIZE bytes)"
+          REMOTE
+
+      - name: Copy source to server (server .env and uploads are kept)
+        run: |
+          tar --exclude=.git --exclude=.env --exclude=node_modules --exclude=dist \
+            --exclude=.tmp --exclude=public/uploads --exclude='*.dump' \
+            -czf - . | ssh "$SERVER_USER@$SERVER_HOST" \
+            'mkdir -p /root/commonwealth-backend && tar -xzf - -C /root/commonwealth-backend && rm -f /root/commonwealth-backend/init'
+
+      - name: Rebuild and restart backend container
+        run: |
+          ssh "$SERVER_USER@$SERVER_HOST" bash -s <<'REMOTE'
+          set -eu
+          cd /root/commonwealth-backend
+          docker compose build backend
+          docker compose up -d --no-deps backend
+          REMOTE
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$HEALTH_URL" || true)
+            if [ "$code" = "204" ]; then echo "backend OK ($code)"; exit 0; fi
+            sleep 5
+          done
+          echo "backend health check failed (last code: $code)"; exit 1
