@@ -14,3 +14,5 @@ services:
       DATABASE_HOST: ${DOCKER_DATABASE_HOST:-75.119.135.164}
     env_file:
       - .env
+    volumes:
+      - ./public/uploads:/app/public/uploads
