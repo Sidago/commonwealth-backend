@@ -674,7 +674,7 @@ export interface ApiArtworkArtwork extends Struct.CollectionTypeSchema {
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     widthCm: Schema.Attribute.Decimal & Schema.Attribute.Required;
-    year: Schema.Attribute.Integer;
+    year: Schema.Attribute.String;
   };
 }
 

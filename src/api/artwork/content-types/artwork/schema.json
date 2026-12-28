@@ -31,7 +31,7 @@
       "type": "enumeration",
       "enum": ["painting", "sculpture", "photography", "print", "drawing", "mixed-media", "digital", "other"]
     },
-    "year": { "type": "integer", "description": "Year of creation." },
+    "year": { "type": "string", "description": "Year or date range of creation, e.g. '1892' or 'c. 1890s'." },
     "size": { "type": "string", "description": "Display size, e.g. 51.1 × 66.4 cm (20 × 26 in.)." },
     "heightCm": { "type": "decimal", "required": true, "description": "Height in centimetres." },
     "widthCm": { "type": "decimal", "required": true, "description": "Width in centimetres." },
